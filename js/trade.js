@@ -42,20 +42,22 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const atlasSelect = document.getElementById('atlas-family');
-if (atlasSelect) {
-  const atlas = atlasSelect.closest('.atlas');
-  const caption = atlas.querySelector('.atlas-caption');
-  const initialCaption = caption.textContent;
-  atlasSelect.parentElement.hidden = false;
-  function highlightOrigins() {
-    const family = atlasSelect.value;
-    for (const pin of atlas.querySelectorAll('.atlas-pin')) {
-      const families = pin.dataset.families.split(' ');
-      pin.classList.toggle('dim', family !== 'all' && !families.includes(family) && !families.includes('desk'));
+const atlas = document.querySelector('.atlas-spread');
+if (atlas) {
+  const selector = atlas.querySelector('.atlas-selector');
+  const result = atlas.querySelector('.atlas-result p');
+  selector.hidden = false;
+  selector.addEventListener('click', event => {
+    const selected = event.target.closest('[data-ingredient]');
+    if (!selected) return;
+    for (const button of selector.querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button === selected));
     }
-    caption.textContent = atlasSelect.selectedOptions[0].dataset.origins || initialCaption;
-  }
-  atlasSelect.addEventListener('change', highlightOrigins);
-  highlightOrigins();
+    for (const point of atlas.querySelectorAll('.map-point')) {
+      const families = point.dataset.families.split(' ');
+      point.classList.toggle('muted-point', selected.dataset.ingredient !== 'all' &&
+        !families.includes('desk') && !families.includes(selected.dataset.ingredient));
+    }
+    result.textContent = selected.dataset.origins;
+  });
 }

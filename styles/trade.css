@@ -288,20 +288,44 @@ button,summary,select{cursor:pointer}a,button,summary,input,select,textarea{touc
 
 .atlas { background: #253a30; color: #f7f6ec; padding-block: clamp(40px, 5.5vw, 86px); }
 .atlas-layout, .lot-journey, .story header { display: grid; gap: clamp(28px, 5vw, 78px); align-items: center; }
-.atlas-layout { grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); }
-.atlas .kicker, .atlas-caption { color: #e2d8a9; }
-.atlas h2 + p, .lot-journey h2 + p { margin-top: 16px; }
-.atlas-filter { display: block; margin: 18px 0 6px; font-size: 14px; }
-.atlas-filter select { display: block; width: min(100%, 260px); padding: 10px; margin-top: 5px; background: #f7f6ec; color: var(--ink); border: 0; border-radius: 2px; }
-.atlas-caption { min-height: 1.6em; }
-.atlas figure svg { display: block; width: 100%; }
-.atlas figure { margin: 0; }
-.atlas figcaption { display: flex; justify-content: center; gap: 18px; font-size: 13px; margin-top: 16px; flex-wrap: wrap; }
-.atlas figcaption span::before { content: ''; display: inline-block; background: #f0d392; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; }
-.atlas figcaption span:last-child::before { background: white; }
-.atlas-pin { fill: #f0d392; stroke: #26352a; stroke-width: .7; transition: opacity .2s; }
-.atlas-pin.dim { opacity: .13; }
-.atlas-pin[data-families="desk"] { fill: white; }
+/* A world locator and an enlarged regional plate share the same geography. */
+.atlas-heading, .atlas-spread { display: grid; grid-template-columns: .75fr 1.8fr; gap: clamp(24px, 4vw, 72px); }
+.atlas-heading { align-items: end; grid-template-columns: 1.3fr 1fr; padding-bottom: 24px; border-bottom: 1px solid #728375; margin-bottom: 26px; }
+.atlas-heading h2 { font-size: clamp(40px, 5vw, 80px); }
+.atlas .atlas-heading p { margin: 0; color: #e0e6d8; justify-self: end; }
+.atlas-directory { display: flex; flex-direction: column; justify-content: space-between; align-items: start; gap: 18px; }
+.atlas-selector h3, .atlas-result small { font: 500 14px/1.4 var(--sans); color: #e1cd9b; }
+.atlas-options { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.atlas-options button { min-height: 44px; padding: 8px 15px; border: 1px solid #849386; color: #faf7ea; border-radius: 3px; background: transparent; font-size: 14px; }
+.atlas-options button[aria-pressed=true] { background: #e9d8af; border-color: #e9d8af; color: #20392a; }
+.atlas-options button:hover { border-color: #ffebbc; }
+.world-locator { width: 125px; height: auto; }
+.atlas-result p { font: 400 clamp(24px, 2.4vw, 36px)/1.2 var(--serif); margin: 5px 0; }
+.atlas-result a { font-size: 14px; }
+.atlas-sheet { background: #f3f0e5; color: #354737; margin: 0; align-self: center; padding: clamp(8px, 1.7vw, 24px); }
+.atlas-sheet > svg { width: 100%; height: auto; display: block; }
+.map-point { fill: #8d4128; stroke: #faf4dd; stroke-width: .6; transition: opacity .18s; }
+.map-point text { font: 5.4px var(--sans); fill: #243b2f; paint-order: stroke; stroke: #f3f0e5; stroke-width: 1.2; stroke-linejoin: round; }
+.map-point[data-families="desk"] { fill: #193c2c; }
+.map-point[data-families="desk"] text { font-weight: 700; }
+.map-point.muted-point { opacity: .16; }
+.map-point.muted-point text { visibility: hidden; }
+.atlas-sheet figcaption, .atlas-sheet figcaption div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; }
+.atlas-sheet figcaption { justify-content: space-between; border-top: 1px solid #c6c8b9; padding-top: 10px; margin-top: 12px; font-size: 12px; }
+.atlas-sheet figcaption span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; }
+.origin-key::before { background: #8d4128; border-radius: 50%; }
+.desk-key::before { background: #193c2c; transform: rotate(45deg); }
+@media(max-width:760px) {
+  .atlas-heading, .atlas-spread { grid-template-columns: 1fr; gap: 16px; }
+  .atlas .atlas-heading p { justify-self: start; }
+  .atlas-directory { gap: 14px; }
+  .world-locator { display: none; }
+  .atlas-options button { padding-inline: 12px; }
+  .atlas-sheet { padding: 8px; }
+  .atlas-sheet > svg { aspect-ratio: 1.75; }
+  .map-point text { font-size: 9px; }
+  .atlas-sheet figcaption, .atlas-sheet figcaption div { gap: 8px; }
+}
 .lot-journey { grid-template-columns: 1fr 1.1fr; align-items: start; border-top: 1px solid var(--line); }
 .lot-journey ol { margin: 0; padding-left: 24px; }
 .lot-journey li { padding: 0 0 20px 12px; }
