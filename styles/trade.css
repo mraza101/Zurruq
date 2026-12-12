@@ -272,3 +272,16 @@ button,summary,select{cursor:pointer}a,button,summary,input,select,textarea{touc
   .trade-desk { padding-top: 32px; }
   .trade-desk form { padding: 22px 16px; }
 }
+
+.card-origin { margin-top: 5px; font-size: 14px; color: var(--ink); }
+.card-origin + .buying-cue { margin-top: 2px; }
+.origin-list { margin: 16px 0; }
+.origin-list > div {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr;
+  gap: 16px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.origin-list dt, .origin-list dd { margin: 0; font: 400 15px/1.5 var(--sans); }
+.origin-list dt { font-weight: 550; }

@@ -13,8 +13,9 @@
     <fieldset><legend>Your request</legend>
       <div class="fields">
         <label>Enquiry type<select name="enquiry_type"><option value="quote">Wholesale quote</option><option value="sample">Product sample</option><option value="qa">Product documents</option><option value="freight">Freight enquiry</option><option value="general">General enquiry</option></select></label>
-        <label>Product (optional)<select name="quote_product"><option value="">Select a product</option><option value="dates">Dates</option><option value="saffron">Saffron threads</option><option value="pistachios">Pistachio kernels</option><option value="honey">Honey</option><option value="dried-figs">Dried figs</option><option value="baklava">Baklava</option><option value="cocoa">Ghana cocoa powder</option><option value="coffee">Ghana coffee</option><option value="sesame">Sesame seeds</option><option value="other">Other or multiple products</option></select></label>
-        <label class="wide">Delivery destination<input name="destination" placeholder="City and country" required></label>
+        <label>Product (optional)<select name="quote_product"><option value="">Select a product</option><option value="dates">Dates</option><option value="saffron">Saffron threads</option><option value="pistachios">Pistachio kernels</option><option value="honey">Honey</option><option value="dried-figs">Dried figs</option><option value="baklava">Baklava</option><option value="cocoa">Cocoa powder</option><option value="coffee">Coffee</option><option value="sesame">Sesame seeds</option><option value="other">Other or multiple products</option></select></label>
+        <label>Preferred origin (optional)<input name="preferred_origin" placeholder="Country or region"></label>
+        <label>Delivery destination<input name="destination" placeholder="City and country" required></label>
       </div>
       <label class="brief-label"><span id="brief-label">Buying brief</span>
         <textarea name="message" rows="4" required aria-describedby="brief-hint"></textarea>
