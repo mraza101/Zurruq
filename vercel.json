@@ -4,5 +4,17 @@
   "buildCommand": null,
   "outputDirectory": ".",
   "installCommand": null,
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/baklava",
+      "destination": "/products",
+      "permanent": true
+    },
+    {
+      "source": "/baklava.html",
+      "destination": "/products",
+      "permanent": true
+    }
+  ]
 }
