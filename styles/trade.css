@@ -285,3 +285,48 @@ button,summary,select{cursor:pointer}a,button,summary,input,select,textarea{touc
 }
 .origin-list dt, .origin-list dd { margin: 0; font: 400 15px/1.5 var(--sans); }
 .origin-list dt { font-weight: 550; }
+
+.atlas { background: #253a30; color: #f7f6ec; padding-block: clamp(40px, 5.5vw, 86px); }
+.atlas-layout, .lot-journey, .story header { display: grid; gap: clamp(28px, 5vw, 78px); align-items: center; }
+.atlas-layout { grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr); }
+.atlas .kicker, .atlas-caption { color: #e2d8a9; }
+.atlas h2 + p, .lot-journey h2 + p { margin-top: 16px; }
+.atlas-filter { display: block; margin: 18px 0 6px; font-size: 14px; }
+.atlas-filter select { display: block; width: min(100%, 260px); padding: 10px; margin-top: 5px; background: #f7f6ec; color: var(--ink); border: 0; border-radius: 2px; }
+.atlas-caption { min-height: 1.6em; }
+.atlas figure svg { display: block; width: 100%; }
+.atlas figure { margin: 0; }
+.atlas figcaption { display: flex; justify-content: center; gap: 18px; font-size: 13px; margin-top: 16px; flex-wrap: wrap; }
+.atlas figcaption span::before { content: ''; display: inline-block; background: #f0d392; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; }
+.atlas figcaption span:last-child::before { background: white; }
+.atlas-pin { fill: #f0d392; stroke: #26352a; stroke-width: .7; transition: opacity .2s; }
+.atlas-pin.dim { opacity: .13; }
+.atlas-pin[data-families="desk"] { fill: white; }
+.lot-journey { grid-template-columns: 1fr 1.1fr; align-items: start; border-top: 1px solid var(--line); }
+.lot-journey ol { margin: 0; padding-left: 24px; }
+.lot-journey li { padding: 0 0 20px 12px; }
+.lot-journey li h3 { font-size: 27px; margin-bottom: 5px; }
+.journey-link { margin-left: 12px; }
+.journal-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 42px 30px; }
+.journal-card { display: block; text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+.journal-card img { display: block; width: 100%; aspect-ratio: 2.2; object-fit: cover; }
+.journal-card span,.journal-related small { font-size: 14px; display: block; color: var(--muted); margin: 14px 0 5px; }
+.journal-card p { color: var(--muted); margin-top: 9px; max-width: 59ch; }
+.journal-card:is(:focus-visible,:hover) h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.story header { grid-template-columns: 1.15fr 1fr; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+.story header h1 { font-size: clamp(44px,5.2vw,88px); }
+.story header img { width: 100%; aspect-ratio: 1.4; object-fit: cover; }
+.story .lead { margin: 18px 0; }
+.story-text { max-width: 680px; margin: 40px auto 0; }
+.story-text section { margin-bottom: 30px; }
+.story-text h2 { font-size: clamp(28px,3vw,39px); margin-bottom: 12px; }
+.story-text p { font-size: 18px; line-height: 1.7; }
+.journal-related { border-top: 1px solid var(--line); padding: 22px 0 40px; }
+.journal-related a { font: 400 26px/1.3 var(--serif); }
+@media(max-width:760px) {
+  .atlas-layout,.lot-journey,.story header { grid-template-columns: 1fr; }
+  .atlas-layout { gap: 16px; }
+  .journal-grid { grid-template-columns: 1fr; gap: 24px; }
+  .story header img { aspect-ratio: 2; }
+  .story-text p { font-size: 17px; }
+}

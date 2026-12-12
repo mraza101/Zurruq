@@ -41,3 +41,21 @@ document.addEventListener('keydown', event => {
     mobileMenu.querySelector('summary').focus();
   }
 });
+
+const atlasSelect = document.getElementById('atlas-family');
+if (atlasSelect) {
+  const atlas = atlasSelect.closest('.atlas');
+  const caption = atlas.querySelector('.atlas-caption');
+  const initialCaption = caption.textContent;
+  atlasSelect.parentElement.hidden = false;
+  function highlightOrigins() {
+    const family = atlasSelect.value;
+    for (const pin of atlas.querySelectorAll('.atlas-pin')) {
+      const families = pin.dataset.families.split(' ');
+      pin.classList.toggle('dim', family !== 'all' && !families.includes(family) && !families.includes('desk'));
+    }
+    caption.textContent = atlasSelect.selectedOptions[0].dataset.origins || initialCaption;
+  }
+  atlasSelect.addEventListener('change', highlightOrigins);
+  highlightOrigins();
+}
