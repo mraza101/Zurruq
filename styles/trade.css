@@ -67,3 +67,5 @@ button,summary,select{cursor:pointer}a,button,summary,input,select,textarea{touc
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .hero figure img{inset:0;display:block}
 @media(max-width:650px){.hero figure{aspect-ratio:2.25}}
+
+.origin-photo { display: block; width: 100%; height: auto; border-radius: 4px; margin-top: 28px; }
