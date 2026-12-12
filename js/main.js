@@ -162,6 +162,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const typeParam = urlParams.get('type');
     if (typeParam === 'sample') enquiryType.value = 'sample';
     else if (typeParam === 'quote') enquiryType.value = 'quote';
+    const quoteProduct = document.getElementById('quote-product');
+    const requestedProduct = urlParams.get('product');
+    if (typeParam === 'quote' && quoteProduct &&
+        Array.from(quoteProduct.options).some(option => option.value === requestedProduct)) {
+      quoteProduct.value = requestedProduct;
+    }
     const updateFields = () => {
       if (quoteFields) quoteFields.style.display = enquiryType.value === 'quote' ? 'block' : 'none';
       if (sampleFields) sampleFields.style.display = enquiryType.value === 'sample' ? 'block' : 'none';

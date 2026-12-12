@@ -849,3 +849,23 @@ textarea.form-control { resize: vertical; min-height: 120px; }
 .qa-doc-action .btn { min-width: 140px; }
 .qa-doc-row.locked .qa-doc-action .btn { background: var(--cream); color: var(--muted); border: none; pointer-events: none; }
 @media (max-width: 700px) { .qa-doc-row { flex-direction: column; align-items: flex-start; gap: 20px; } .qa-doc-action { width: 100%; } .qa-doc-action .btn { width: 100%; } }
+
+#products, #pantry, #contact-form { scroll-margin-top: 100px; }
+.pantry-range { margin-top: clamp(48px, 7vw, 88px); }
+.pantry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 24px;
+  margin-top: 24px;
+}
+.pantry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px;
+  border-top: 2px solid var(--gold);
+  background: var(--white);
+}
+.pantry-card a { margin-top: auto; color: var(--navy); }
+.pantry-wholesale { padding-bottom: 64px; }
+.pantry-wholesale p { margin: 12px 0 20px; }
