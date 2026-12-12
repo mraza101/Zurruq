@@ -1,6 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
+import {readdirSync} from 'node:fs';
 import {defineConfig, loadEnv} from 'vite';
 
 export default defineConfig(({mode}) => {
@@ -17,17 +18,11 @@ export default defineConfig(({mode}) => {
     },
     build: {
       rollupOptions: {
-        input: {
-          main: path.resolve(__dirname, 'index.html'),
-          about: path.resolve(__dirname, 'about.html'),
-          cocoa: path.resolve(__dirname, 'cocoa.html'),
-          coffee: path.resolve(__dirname, 'coffee.html'),
-          contact: path.resolve(__dirname, 'contact.html'),
-          logistics: path.resolve(__dirname, 'logistics.html'),
-          qaPack: path.resolve(__dirname, 'qa-pack.html'),
-          sourcing: path.resolve(__dirname, 'sourcing.html'),
-          wholesale: path.resolve(__dirname, 'wholesale.html'),
-        },
+        input: Object.fromEntries(
+          readdirSync(__dirname)
+            .filter(file => file.endsWith('.html'))
+            .map(file => [path.basename(file, '.html'), path.resolve(__dirname, file)])
+        ),
       },
     },
     server: {

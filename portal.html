@@ -233,15 +233,10 @@
       color: var(--gold);
     }
   </style>
-</head>
+<link rel="stylesheet" href="/styles/trade.css"></head>
 <body class="portal-page portal-login-active">
   <div id="portal-login" class="portal-login" role="main" style="display:none;">
-    <div class="portal-login__brand">
-      <a href="/index.html" class="logo" aria-label="Zurruq Origins home">
-        <span class="logo__primary">Zurruq</span>
-        <span class="logo__secondary">Origins</span>
-      </a>
-    </div>
+    <div class="portal-login__brand"><a href="/" class="wordmark" aria-label="Zurruq Origins home">Zurruq<span>Origins</span></a></div>
     <div class="portal-login__center">
     <div class="portal-login__card">
       <h1 class="portal-login__title">Client Portal</h1>
@@ -272,68 +267,8 @@
 
   <div id="portal-dash" style="display:none;">
     <div class="scroll-progress"></div>
-  <header class="site-header">
-    <div class="container nav-container">
-      <a href="/index.html" class="logo">
-        <span class="logo__primary">Zurruq</span>
-        <span class="logo__secondary">Origins</span>
-      </a>
-      <nav class="nav-links" aria-label="Main Navigation">
-        <div class="nav-item-dropdown">
-          <button class="nav-link dropdown-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="products-dropdown">
-            Products <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-          </button>
-          <div class="dropdown-menu" id="products-dropdown" role="menu" aria-label="Products">
-            <a href="/cocoa.html" class="dropdown-card" role="menuitem">
-              <h4>Ghana Natural Cocoa</h4>
-              <p>Non-alkalized, 10-12% fat, food-grade.</p>
-            </a>
-            <a href="/coffee.html" class="dropdown-card" role="menuitem">
-              <h4>Ghana Single-Origin Coffee</h4>
-              <p>Green & roasted. Washed & natural.</p>
-            </a>
-            <a href="/index.html#pantry" class="dropdown-card" role="menuitem">
-              <h4>Specialty foods</h4>
-              <p>Honey, saffron, dried figs, baklava and dates.</p>
-            </a>
-          </div>
-        </div>
-        <a href="/sourcing.html" class="nav-link">Sourcing</a>
-        <a href="/about.html" class="nav-link">About</a>
-        <a href="/wholesale.html" class="nav-link">Wholesale</a>
-        <a href="/contact.html" class="nav-link">Contact</a>
-      </nav>
-      <div class="nav-actions">
-        <a href="/qa-pack.html" class="btn btn--qa">QA Pack Access</a>
-        <a href="/portal.html" class="btn btn--portal portal-nav-cta">Client Portal</a>
-        <button type="button" id="signout-btn" style="display:none;">Sign Out</button>
-      </div>
-      <div class="mobile-actions">
-        <a href="/index.html#products" class="nav-link mobile-only-link">Products</a>
-        <a href="/portal.html" class="btn btn--portal mobile-only-btn portal-nav-cta">Client Portal</a>
-        <button class="mobile-toggle" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-  
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <a href="/index.html" class="nav-link">Home</a>
-    <a href="/cocoa.html" class="nav-link">Cocoa powder</a>
-    <a href="/coffee.html" class="nav-link">Single-origin coffee</a>
-    <a href="/index.html#pantry" class="nav-link">Specialty foods</a>
-    <a href="/sourcing.html" class="nav-link">Sourcing</a>
-    <a href="/about.html" class="nav-link">About</a>
-    <a href="/wholesale.html" class="nav-link">Wholesale</a>
-    <a href="/contact.html" class="nav-link">Contact</a>
-    <div class="nav-actions-mobile">
-      <a href="/qa-pack.html" class="btn btn--qa">QA Pack Access</a>
-      <a href="/portal.html" class="btn btn--portal portal-nav-cta">Client Portal</a>
-    </div>
-  </div>
-
-    <main class="portal-dash-main">
+  <a class="skip" href="#content">Skip to content</a>
+<header class="mast"><div class="wrap bar"><a href="/" class="wordmark" aria-label="Zurruq Origins home">Zurruq<span>Origins</span></a><nav class="desktop" aria-label="Main"><a href="/products.html">Products</a><a href="/sourcing.html">Sourcing</a><a href="/logistics.html">Freight</a><a href="/about.html">About</a></nav><div class="actions"><a class="button small" href="/contact.html">Trade enquiry</a><details class="mobile"><summary>Menu</summary><nav aria-label="Mobile"><a href="/products.html">Products</a><a href="/sourcing.html">Sourcing</a><a href="/logistics.html">Freight</a><a href="/about.html">About</a><a href="/portal.html">Client portal</a></nav></details><button id="signout-btn" type="button">Sign out</button></div></div></header><main class="portal-dash-main" id="content">
       <div class="container">
         <p class="portal-dash__welcome" id="portal-welcome">Welcome back</p>
         <div class="portal-dash__grid">
@@ -358,51 +293,7 @@
       </div>
     </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-col">
-          <a href="/index.html" class="footer-logo">Zurruq Origins</a>
-          <p style="color:rgba(255,255,255,0.65); max-width:280px; font-size:14px;">West African excellence. Australian precision. Premium Ghana-origin cocoa and coffee imported directly to Melbourne.</p>
-        </div>
-        <div class="footer-col">
-          <h4>Products</h4>
-          <ul class="footer-links">
-            <li><a href="/cocoa.html">Natural Cocoa Powder</a></li>
-            <li><a href="/coffee.html">Single-Origin Coffee</a></li>
-            <li><a href="/index.html#pantry">Specialty foods</a></li>
-            <li><a href="/qa-pack.html">Request QA Pack</a></li>
-            <li><a href="/contact.html?type=sample">Request Sample</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Company</h4>
-          <ul class="footer-links">
-            <li><a href="/about.html">About Us</a></li>
-            <li><a href="/sourcing.html">Sourcing</a></li>
-            <li><a href="/wholesale.html">Wholesale</a></li>
-            <li><a href="/logistics.html">Logistics & Freight</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Contact</h4>
-          <ul class="footer-links">
-            <li><a href="mailto:info@zurruq.com">info@zurruq.com</a></li>
-            <li><a href="tel:+61480242900">+61 480 242 900</a></li>
-            <li><span style="color:rgba(255,255,255,0.65); font-size:14px;">Tullamarine, VIC 3043<br>Australia</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Zurruq Origins. All rights reserved.&nbsp;·&nbsp;<a href="/tandc.html" style="color:rgba(255,255,255,0.5); text-decoration:none;">Terms &amp; Conditions</a></p>
-        <div class="footer-badges">
-          <span>HACCP Compliant</span>
-          <span>COCOBOD Licensed</span>
-          <span>Melbourne Stocked</span>
-        </div>
-      </div>
-    </div>
-  </footer>
+  <footer class="end"><div class="wrap foot"><a href="/" class="wordmark" aria-label="Zurruq Origins home">Zurruq<span>Origins</span></a><div><strong>Trade desk</strong><a href="mailto:info@zurruq.com">info@zurruq.com</a><a href="/contact.html">Trade enquiry</a></div><div><strong>Buyer services</strong><a href="/wholesale.html">Wholesale &amp; samples</a><a href="/qa-pack.html">Product documents</a><a href="/portal.html">Client portal</a></div><div><strong>Zurruq Origins</strong><a href="/tandc.html">Terms &amp; conditions</a><a href="/photography.html">Photography credits</a></div></div></footer>
   </div>
 
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
