@@ -1,0 +1,99 @@
+/* Journal edition and reading pages */
+.folio, .reading {
+  --wine: #4a202d;
+  --rose: #ebc9bc;
+  --rule: #c7beb5;
+  padding-block: clamp(24px, 3.4vw, 58px) clamp(48px, 7vw, 105px);
+}
+.folio-name h1 {
+  color: var(--wine);
+  font-size: clamp(51px, 8.8vw, 146px);
+  line-height: 1;
+  letter-spacing: -.065em;
+  font-weight: 400;
+}
+.folio-issue, .reader-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  border-block: 1px solid var(--rule);
+  padding: 9px 0;
+  margin: 16px 0 22px;
+  font-size: 14px;
+}
+.folio-issue time { white-space: nowrap; }
+.cover-story {
+  display: grid;
+  grid-template-columns: .94fr 1.15fr;
+  text-decoration: none;
+  background: var(--wine);
+  color: #fff7ed;
+}
+.cover-copy { padding: clamp(28px, 4.5vw, 74px); align-self: center; }
+.cover-copy h2 { font-size: clamp(44px, 4.7vw, 78px); margin-block: 14px 20px; }
+.cover-copy span, .cover-copy strong { color: var(--rose); font-size: 14px; }
+.cover-copy p { max-width: 41ch; line-height: 1.55; }
+.cover-copy strong { display: inline-block; margin-top: 24px; border-bottom: 1px solid; }
+.cover-copy b { margin-left: 7px; }
+.roast-plate {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3px;
+  background: var(--paper);
+}
+.roast-plate figure { position: relative; min-height: 200px; overflow: hidden; }
+.roast-plate img, .opening-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+.roast-plate figure:first-child img { object-position: 64% center; }
+.roast-plate figure:last-child img { object-position: 24% center; }
+.roast-plate figcaption {
+  position: absolute;
+  left: 12px; bottom: 12px;
+  background: #241a19e8; color: #fff8ee;
+  padding: 3px 9px; font-size: 12px;
+}
+.issue-index { margin-top: clamp(40px, 6vw, 94px); }
+.issue-index > h2 { font-size: clamp(32px, 3.4vw, 54px); margin-bottom: 24px; }
+.edition-shelf { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(18px, 2.5vw, 40px); }
+.edition-card { display: block; text-decoration: none; }
+.edition-card img { width: 100%; aspect-ratio: 1.55; object-fit: cover; display: block; }
+.edition-card span, .next-piece small { display: block; color: var(--wine); margin: 15px 0 6px; font-size: 14px; }
+.edition-card p { margin-top: 10px; color: var(--muted); }
+.edition-card:is(:hover,:focus-visible) h3, .cover-story:is(:hover,:focus-visible) strong, .next-piece:is(:hover,:focus-visible) span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.reader-top { margin: 0 0 28px; color: var(--wine); border-top: 0; }
+.reader-top a { font-family: var(--serif); font-size: 23px; text-decoration: none; }
+.opening { display: grid; grid-template-columns: 1fr .85fr; gap: clamp(24px, 5vw, 90px); }
+.opening h1 { color: var(--wine); font-size: clamp(48px, 5.4vw, 89px); }
+.opening p { font: 400 clamp(20px, 1.7vw, 28px)/1.45 var(--serif); margin-block: 20px; }
+.opening small { color: var(--muted); }
+.opening-photo { position: relative; min-height: 260px; }
+.reading-layout { display: grid; grid-template-columns: minmax(150px, .6fr) minmax(0, 660px) .2fr; gap: clamp(20px, 5vw, 86px); border-top: 1px solid var(--rule); padding-top: 40px; margin-top: 42px; }
+.contents { align-self: start; position: sticky; top: 22px; }
+.contents strong, .contents a { display: block; font-size: 14px; }
+.contents strong { margin: 0 0 8px; color: var(--wine); }
+.contents a { padding: 8px 0; color: var(--muted); }
+.column-text section { margin-bottom: 32px; scroll-margin-top: 20px; }
+.column-text h2 { font-size: clamp(29px, 3vw, 42px); margin-bottom: 12px; }
+.column-text p { font: 400 clamp(19px, 1.5vw, 22px)/1.62 var(--serif); }
+.column-text p a { text-decoration-thickness: 1px; }
+.next-piece { display: block; margin-top: 50px; padding: 14px 0 24px; border-block: 1px solid var(--rule); text-decoration: none; }
+.next-piece span { font: 400 clamp(26px, 3vw, 45px)/1.14 var(--serif); }
+@media(max-width:800px) {
+  .reading-layout { grid-template-columns: minmax(130px,.34fr) 1fr; }
+  .edition-shelf { gap: 18px; }
+}
+@media(max-width:650px) {
+  .folio-name h1 { font-size: clamp(40px, 10.7vw, 70px); }
+  .folio-issue { font-size: 12px; }
+  .cover-story, .opening, .reading-layout, .edition-shelf { grid-template-columns: 1fr; }
+  .cover-copy { padding: 24px; }
+  .cover-copy h2 { font-size: clamp(38px, 9vw, 54px); }
+  .roast-plate figure { min-height: 0; aspect-ratio: 1.18; }
+  .opening-photo { min-height: 0; aspect-ratio: 1.8; }
+  .contents { position: static; border-bottom: 1px solid var(--rule); padding-bottom: 10px; }
+  .contents a { padding-block: 6px; }
+  .reading-layout { padding-top: 20px; margin-top: 24px; }
+  .edition-card { border-bottom: 1px solid var(--rule); padding-bottom: 20px; }
+}
