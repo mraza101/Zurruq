@@ -62,6 +62,21 @@ function preselect(field, value) {
 }
 preselect(type, params.get('type'));
 preselect(product, aliases[chosen] || chosen);
+const briefGuidance = {
+  quote: ['Buying brief', 'Include the grade, pack size, order quantity and preferred delivery date.'],
+  sample: ['Sample requirements', 'Which format and quantity will you need for your trial? Include your evaluation deadline.'],
+  qa: ['Documents required', 'Name the documents you need and include the supplier reference or lot number if available.'],
+  freight: ['Shipment details', 'Include the collection point, cargo weight, dimensions and target arrival date.'],
+  general: ['Your message', 'Tell us what you would like the Dubai trade desk to help with.']
+};
+function updateBrief() {
+  const [label, hint] = briefGuidance[type.value] || briefGuidance.general;
+  document.getElementById('brief-label').textContent = label;
+  document.getElementById('brief-hint').textContent = hint;
+}
+type.addEventListener('change', updateBrief);
+updateBrief();
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
   const submit = form.querySelector('[type="submit"]');

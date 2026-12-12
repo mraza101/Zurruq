@@ -2,21 +2,38 @@ const filterBar = document.querySelector('.filters');
 if (filterBar) {
   filterBar.hidden = false;
   const cards = document.querySelectorAll('[data-category]');
+  const buttons = Array.from(filterBar.querySelectorAll('button'));
   const status = document.getElementById('result-count');
-  filterBar.addEventListener('click', event => {
-    const filter = event.target.closest('[data-filter]');
-    if (!filter) return;
-    for (const button of filterBar.querySelectorAll('button')) {
-      button.setAttribute('aria-pressed', String(button === filter));
+
+  function showCategory(category) {
+    const selected = buttons.find(button => button.dataset.filter === category) || buttons[0];
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button === selected));
     }
     let matches = 0;
     for (const card of cards) {
-      card.hidden = filter.dataset.filter !== 'All products' && filter.dataset.filter !== card.dataset.category;
+      card.hidden = selected !== buttons[0] && card.dataset.category !== selected.dataset.filter;
       if (!card.hidden) matches++;
     }
     status.textContent = matches + ' products shown';
+  }
+
+  function restoreCategory() {
+    showCategory(new URLSearchParams(location.search).get('family'));
+  }
+  filterBar.addEventListener('click', event => {
+    const button = event.target.closest('[data-filter]');
+    if (!button || button.getAttribute('aria-pressed') === 'true') return;
+    const url = new URL(location.href);
+    if (button === buttons[0]) url.searchParams.delete('family');
+    else url.searchParams.set('family', button.dataset.filter);
+    history.replaceState(history.state, '', url);
+    showCategory(button.dataset.filter);
   });
+  window.addEventListener('pageshow', restoreCategory);
+  restoreCategory();
 }
+
 const mobileMenu = document.querySelector('.mobile');
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && mobileMenu?.open) {
