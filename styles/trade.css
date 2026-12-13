@@ -452,3 +452,9 @@ button,summary,select{cursor:pointer}a,button,summary,input,select,textarea{touc
   .foot > div:last-child { grid-column: 1 / -1; }
   .foot div a { padding-block: 8px; }
 }
+
+.gift-film {display:grid;grid-template-columns:1fr minmax(0,640px);gap:clamp(20px,5vw,80px);align-items:center;background:#ede9df;padding:clamp(20px,4vw,56px);margin-block:0 40px;}
+.gift-film h2 {font-size:clamp(32px,4vw,58px);line-height:1.05;}
+.gift-film p {color:var(--muted);margin-top:12px;max-width:32ch;}
+.gift-film video {display:block;width:100%;height:auto;background:#2e261f;}
+@media(max-width:700px){.gift-film {grid-template-columns:1fr;}}
