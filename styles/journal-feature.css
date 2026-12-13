@@ -48,3 +48,5 @@
 .journal-feature .next-piece img {transition:filter .2s ease;}
 .journal-feature .next-piece:hover img {filter:brightness(1.06);}
 @media(prefers-reduced-motion:reduce){.journal-feature .next-piece img {transition:none;}}
+
+.story-plate video { display: block; width: 100%; height: auto; }

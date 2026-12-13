@@ -462,3 +462,5 @@ button,summary,select{cursor:pointer}a,button,summary,input,select,textarea{touc
 #cacao-film {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;}
 #cacao-film.is-playing {opacity:1;}
 .film-switch {position:absolute;z-index:1;top:14px;right:5%;padding:8px 14px;border:1px solid #ffffff70;color:#fff;background:#20352ce6;font:inherit;font-size:14px;cursor:pointer;}
+
+.product-photo video { display: block; width: 100%; height: 100%; object-fit: cover; }
