@@ -1,0 +1,100 @@
+.freight-cover {
+  background: #233831;
+  color: #f6f3e8;
+}
+
+.freight-cover-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 82px);
+  padding-block: clamp(32px, 4.8vw, 72px);
+}
+
+.freight-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.47;
+  object-fit: cover;
+  background: #3e5149;
+}
+
+.freight-intro h1 {
+  max-width: 9ch;
+  font-size: clamp(56px, 6.8vw, 106px);
+  line-height: .99;
+}
+
+.freight-intro p {
+  max-width: 33ch;
+  margin-block: 24px 30px;
+  color: #e3e8df;
+  font-size: clamp(17px, 1.6vw, 22px);
+}
+
+.freight-cover .light {
+  background: #ede4c9;
+  color: #233831;
+}
+
+.freight-cover .light:hover { background: #f9f2df; }
+
+.freight-options {
+  padding-block: clamp(44px, 6vw, 90px);
+}
+
+.freight-options h2,
+.freight-brief h2 {
+  font-size: clamp(36px, 4.3vw, 66px);
+}
+
+.freight-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px clamp(24px, 3.2vw, 54px);
+  margin-top: clamp(23px, 3vw, 40px);
+}
+
+.freight-modes > div {
+  border-top: 1px solid #a5aa97;
+  padding-top: 18px;
+}
+
+.freight-modes h3 { font-size: clamp(24px, 2.5vw, 37px); }
+.freight-modes p, .freight-brief p, .freight-resources p { margin-top: 10px; color: var(--muted); max-width: 43ch; }
+
+.freight-brief {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 70px);
+  background: #eceee4;
+  padding: clamp(24px, 5vw, 72px);
+  scroll-margin-top: 20px;
+}
+
+.freight-brief h2 { max-width: 14ch; }
+.freight-brief .button { margin-top: 24px; }
+.freight-brief dt { font-weight: 650; }
+.freight-brief dd { color: var(--muted); margin-top: 4px; }
+.freight-brief dl > div + div { border-top: 1px solid #c2c8b9; margin-top: 16px; padding-top: 16px; }
+
+.freight-resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px clamp(24px, 5vw, 70px);
+  padding-block: clamp(40px, 6vw, 82px);
+}
+
+.freight-resources > * { border-top: 1px solid var(--line); padding-top: 18px; }
+.freight-resources h2 { font: 650 16px/1.4 var(--sans); letter-spacing: 0; }
+.freight-resources a { display: inline-block; margin-top: 12px; }
+.freight-story { font: 450 clamp(24px, 3vw, 40px)/1.17 var(--serif); max-width: 23ch; }
+
+@media (max-width: 760px) {
+  .freight-cover-inner, .freight-brief, .freight-resources { grid-template-columns: 1fr; }
+  .freight-cover-inner { gap: 28px; }
+  .freight-intro h1 { max-width: none; }
+  .freight-cover img { aspect-ratio: 1.8; }
+  .freight-modes { grid-template-columns: 1fr; }
+}
