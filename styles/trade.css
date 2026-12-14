@@ -459,8 +459,63 @@ button,summary,select{cursor:pointer}a,button,summary,input,select,textarea{touc
 .gift-film video {display:block;width:100%;height:auto;background:#2e261f;}
 @media(max-width:700px){.gift-film {grid-template-columns:1fr;}}
 
-#cacao-film {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;}
-#cacao-film.is-playing {opacity:1;}
-.film-switch {position:absolute;z-index:1;top:14px;right:5%;padding:8px 14px;border:1px solid #ffffff70;color:#fff;background:#20352ce6;font:inherit;font-size:14px;cursor:pointer;}
 
-.product-photo video { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.ambient-film {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.hero .ambient-film { object-position: 63% center; }
+
+.kernel-cover {
+  position: relative;
+  isolation: isolate;
+  background: #292d20;
+  color: #faf9f2;
+}
+
+.kernel-cover .ambient-film { z-index: -2; }
+
+.kernel-cover::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #171c15f5, #171c15bd 34%, #171c1526 80%),
+              linear-gradient(0deg, #171c1599, transparent 56%);
+}
+
+.kernel-cover-inner {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  gap: 40px;
+  min-height: clamp(340px, 32vw, 490px);
+  padding-block: 28px clamp(38px, 5vw, 76px);
+}
+
+.kernel-cover .back { width: fit-content; margin: 0; }
+.kernel-cover h1 { color: inherit; font-size: clamp(48px, 6vw, 94px); }
+.kernel-cover p { max-width: 36ch; margin-top: 14px; color: #f2eedf; font-size: clamp(17px, 1.5vw, 22px); }
+
+.kernel-buying { padding-block: clamp(36px, 5vw, 68px); }
+.kernel-buying dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 40px; margin: 0 0 26px; }
+.kernel-buying dl > div { border-top: 1px solid var(--line); padding-top: 14px; }
+.kernel-buying dt { font-weight: 600; margin-bottom: 5px; }
+.kernel-buying dd { margin: 0; color: var(--muted); }
+
+.editorial-film { min-width: 0; }
+.editorial-film video { display: block; width: 100%; height: auto; }
+.film-link { display: inline-block; margin-top: 8px; padding-block: 5px; font-size: 14px; text-underline-offset: .24em; }
+.film-link[hidden] { display: none; }
+
+@media (max-width: 650px) {
+  .kernel-cover::before { background: linear-gradient(90deg, #171c15e6, #171c157d), linear-gradient(0deg, #171c15c9, transparent 70%); }
+  .kernel-buying dl { grid-template-columns: 1fr; }
+}
